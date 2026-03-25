@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+table, tr, td, th {
+border: 1px solid black;
+border-collapse: collapse;
+}
+</style>
+<script
+src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+$(function () {
+$("#getStudent").click(function () {
+$.ajax({
+method: "GET",
+url: "student.php",
+}).done(function (response) {
+for (let student of JSON.parse(response)) {
+let tr = $("<tr></tr>");
+tr.append("<td>" + student["name"] + "</td>");
+tr.append("<td>" + student["id"] + "</td>");
+$("#studentData").append(tr);
+}
+});
+});
+});
+</script>
+</head>
+<body>
+<div>
+<button id="getStudent">Get Student Data</button>
+<br/>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>ID</th>
+</tr>
+</thead>
+<tbody id="studentData"></tbody>
+</table>
+</div>
+</body>
+</html>
